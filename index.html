@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="FREE MINECRAFT SERVERS CLICK NOW LIMITED TIME OFFER!!!">
+    <title>🔥 FREE MINECRAFT SERVERS - CLICK NOW!!! 🔥</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Annoying popup that appears immediately -->
+    <div id="popup-overlay" class="popup-overlay">
+        <div class="popup-modal">
+            <h2>🎉 CONGRATULATIONS! 🎉</h2>
+            <p>You've been selected as our 1000th visitor!</p>
+            <p>Claim your FREE PREMIUM SERVER now!</p>
+            <button class="btn-popup" onclick="closePopup()">Claim Now!</button>
+            <p class="popup-small">No thanks, I hate free stuff</p>
+        </div>
+    </div>
+
+    <!-- Mystery meat navigation -->
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">⛏️</div>
+            <div class="nav-icons">
+                <a href="#" title="">🏠</a>
+                <a href="#" title="">⚙️</a>
+                <a href="#" title="">📊</a>
+                <a href="#" title="">💬</a>
+                <a href="#" title="">❓</a>
+            </div>
+            <button class="cta-btn">START</button>
+        </nav>
+    </header>
+
+    <!-- Auto-playing video -->
+    <video autoplay loop muted class="hero-video">
+        <source src="data:video/mp4;base64," type="video/mp4">
+    </video>
+
+    <!-- Hero with fake urgency -->
+    <section class="hero">
+        <h1 class="hero-title">🔥 FREE MINECRAFT SERVERS 🔥</h1>
+        <div class="urgency-banner">⏰ ONLY 2 SPOTS LEFT! OFFER ENDS IN: <span id="countdown">05:00</span></div>
+        <p class="hero-text">Get your server NOW before it's too late!!!</p>
+        <button class="cta-primary" onclick="showForm()">GET FREE SERVER NOW!!!</button>
+        <p style="color: #999; font-size: 11px;">*Some restrictions apply. See terms.</p>
+    </section>
+
+    <!-- Carousel with auto-rotation -->
+    <section class="features">
+        <h2>WHY CHOOSE US???</h2>
+        <div class="carousel" id="carousel">
+            <div class="carousel-slide">
+                <h3>⚡ Fast</h3>
+                <p>Super fast servers!</p>
+            </div>
+            <div class="carousel-slide">
+                <h3>💰 Free</h3>
+                <p>Completely free*</p>
+            </div>
+            <div class="carousel-slide">
+                <h3>🛡️ Secure</h3>
+                <p>Very secure!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mandatory registration wall -->
+    <div id="registration-wall" class="registration-wall" style="display: none;">
+        <div class="wall-content">
+            <h2>Create Account to Continue</h2>
+            <form id="signup-form">
+                <!-- Labels inside inputs -->
+                <input type="text" placeholder="Full Name" required>
+                <input type="email" placeholder="Email Address" required>
+                <input type="password" placeholder="Password" required>
+                <input type="password" placeholder="Confirm Password" required>
+                <input type="tel" placeholder="Phone Number" required>
+                <input type="text" placeholder="Address" required>
+                <input type="text" placeholder="City" required>
+                <input type="text" placeholder="Zip Code" required>
+
+                <!-- Trick questions with pre-checked boxes -->
+                <div class="checkbox-group">
+                    <label>
+                        <input type="checkbox" checked>
+                        I don't want to receive promotional emails (uncheck to subscribe)
+                    </label>
+                    <label>
+                        <input type="checkbox" checked>
+                        I agree to share my data with 847 partners
+                    </label>
+                    <label>
+                        <input type="checkbox" checked>
+                        I agree to terms and conditions (73 pages)
+                    </label>
+                </div>
+
+                <!-- Reset button next to submit -->
+                <div class="form-buttons">
+                    <button type="reset" class="btn-reset">Clear All</button>
+                    <button type="submit" class="btn-submit" disabled>Create Account</button>
+                </div>
+                <p class="form-hint" style="color: #ccc; font-size: 10px;">Complete all fields to enable submit</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Pricing with hidden costs -->
+    <section class="pricing">
+        <h2>PRICING</h2>
+        <div class="pricing-cards">
+            <div class="pricing-card">
+                <h3>FREE FOREVER</h3>
+                <div class="price">$0<span>/mo</span></div>
+                <ul>
+                    <li>1 GB RAM</li>
+                    <li>5 Players Max</li>
+                    <li>Basic Support</li>
+                </ul>
+                <button class="btn-pricing" onclick="startFreeTrial()">Start Free Trial</button>
+                <p style="font-size: 8px; color: #999;">*Credit card required for verification</p>
+            </div>
+            <div class="pricing-card featured">
+                <div class="badge">BEST VALUE!</div>
+                <h3>PREMIUM</h3>
+                <div class="price"><s>$29.99</s> $9.99<span>/mo</span></div>
+                <ul>
+                    <li>8 GB RAM</li>
+                    <li>100 Players</li>
+                    <li>24/7 Support</li>
+                    <li>Priority Queue</li>
+                </ul>
+                <button class="btn-pricing featured">START NOW</button>
+                <p style="font-size: 8px; color: #999;">*Auto-renews at $29.99/mo after first month</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wall of text -->
+    <section class="about">
+        <h2>About Our Service</h2>
+        <p style="text-align: justify; color: #666;">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem aperiam eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt neque porro quisquam est qui dolorem ipsum quia dolor sit amet consectetur adipisci velit sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem ut enim ad minima veniam quis nostrum exercitationem ullam corporis suscipit laboriosam nisi ut aliquid ex ea commodi consequatur quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur vel illum qui dolorem eum fugiat quo voluptas nulla pariatur.
+        </p>
+    </section>
+
+    <!-- Footer you can never reach (infinite scroll simulation) -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#unsubscribe" style="color: #333; font-size: 9px;">Unsubscribe</a>
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Contact</a>
+            </div>
+            <p style="font-size: 10px; color: #666;">© 2024 Free Minecraft Servers. Not affiliated with Mojang.</p>
+        </div>
+    </footer>
+
+    <!-- Exit intent popup -->
+    <div id="exit-popup" class="popup-overlay" style="display: none;">
+        <div class="popup-modal">
+            <h2>WAIT! DON'T LEAVE! 😢</h2>
+            <p>We'll give you 50% OFF if you stay!</p>
+            <button class="btn-popup" onclick="closeExitPopup()">Okay, I'll stay</button>
+            <p class="popup-small" onclick="closeExitPopup()">No thanks, I don't like saving money</p>
+        </div>
+    </div>
+
+    <!-- Reading interference popup (appears after 3 seconds) -->
+    <div id="newsletter-popup" class="popup-overlay" style="display: none;">
+        <div class="popup-modal">
+            <h2>📧 JOIN OUR NEWSLETTER!</h2>
+            <input type="email" placeholder="Enter your email" style="width: 100%; padding: 10px; margin: 10px 0;">
+            <button class="btn-popup" onclick="closeNewsletterPopup()">Subscribe</button>
+            <p class="popup-small" onclick="closeNewsletterPopup()">No thanks, I hate being informed</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
