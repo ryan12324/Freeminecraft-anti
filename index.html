@@ -2,262 +2,183 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Free Minecraft servers in the cloud. Create and manage your Minecraft server instantly, no credit card required.">
-    <title>Free Minecraft Servers - Cloud Hosting</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="FREE MINECRAFT SERVERS CLICK NOW LIMITED TIME OFFER!!!">
+    <title>🔥 FREE MINECRAFT SERVERS - CLICK NOW!!! 🔥</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
 </head>
 <body>
-    <!-- Header -->
+    <!-- Annoying popup that appears immediately -->
+    <div id="popup-overlay" class="popup-overlay">
+        <div class="popup-modal">
+            <h2>🎉 CONGRATULATIONS! 🎉</h2>
+            <p>You've been selected as our 1000th visitor!</p>
+            <p>Claim your FREE PREMIUM SERVER now!</p>
+            <button class="btn-popup" onclick="closePopup()">Claim Now!</button>
+            <p class="popup-small">No thanks, I hate free stuff</p>
+        </div>
+    </div>
+
+    <!-- Mystery meat navigation -->
     <header class="header">
-        <nav class="nav container">
-            <div class="nav-brand">
-                <span class="logo">🎮</span>
-                <span class="brand-name">Minecraft Servers</span>
+        <nav class="nav">
+            <div class="logo">⛏️</div>
+            <div class="nav-icons">
+                <a href="#" title="">🏠</a>
+                <a href="#" title="">⚙️</a>
+                <a href="#" title="">📊</a>
+                <a href="#" title="">💬</a>
+                <a href="#" title="">❓</a>
             </div>
-            <ul class="nav-menu" role="list">
-                <li><a href="#features" class="nav-link">Features</a></li>
-                <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
-                <li><a href="#pricing" class="nav-link">Pricing</a></li>
-                <li><a href="#faq" class="nav-link">FAQ</a></li>
-            </ul>
-            <button class="btn btn-primary" aria-label="Create your free server">Get Started</button>
+            <button class="cta-btn">START</button>
         </nav>
     </header>
 
-    <!-- Hero Section -->
+    <!-- Auto-playing video -->
+    <video autoplay loop muted class="hero-video">
+        <source src="data:video/mp4;base64," type="video/mp4">
+    </video>
+
+    <!-- Hero with fake urgency -->
     <section class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <h1 class="hero-title">Free Minecraft Servers in the Cloud</h1>
-                <p class="hero-description">
-                    Create and manage your own Minecraft server instantly. No credit card required,
-                    no hidden fees, just pure gaming fun.
-                </p>
-                <div class="hero-cta">
-                    <button class="btn btn-primary btn-large" id="createServerBtn">
-                        Create Free Server
-                    </button>
-                    <a href="#how-it-works" class="btn btn-secondary btn-large">
-                        Learn More
-                    </a>
-                </div>
-                <p class="hero-subtext">✓ Free forever &nbsp;&nbsp;✓ No credit card &nbsp;&nbsp;✓ Setup in 2 minutes</p>
+        <h1 class="hero-title">🔥 FREE MINECRAFT SERVERS 🔥</h1>
+        <div class="urgency-banner">⏰ ONLY 2 SPOTS LEFT! OFFER ENDS IN: <span id="countdown">05:00</span></div>
+        <p class="hero-text">Get your server NOW before it's too late!!!</p>
+        <button class="cta-primary" onclick="showForm()">GET FREE SERVER NOW!!!</button>
+        <p style="color: #999; font-size: 11px;">*Some restrictions apply. See terms.</p>
+    </section>
+
+    <!-- Carousel with auto-rotation -->
+    <section class="features">
+        <h2>WHY CHOOSE US???</h2>
+        <div class="carousel" id="carousel">
+            <div class="carousel-slide">
+                <h3>⚡ Fast</h3>
+                <p>Super fast servers!</p>
+            </div>
+            <div class="carousel-slide">
+                <h3>💰 Free</h3>
+                <p>Completely free*</p>
+            </div>
+            <div class="carousel-slide">
+                <h3>🛡️ Secure</h3>
+                <p>Very secure!</p>
             </div>
         </div>
     </section>
 
-    <!-- Features Section -->
-    <section id="features" class="features section">
-        <div class="container">
-            <h2 class="section-title">Why Choose Us?</h2>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon" aria-hidden="true">⚡</div>
-                    <h3 class="feature-title">Instant Setup</h3>
-                    <p class="feature-description">Your server is ready in under 2 minutes. No technical knowledge required.</p>
+    <!-- Mandatory registration wall -->
+    <div id="registration-wall" class="registration-wall" style="display: none;">
+        <div class="wall-content">
+            <h2>Create Account to Continue</h2>
+            <form id="signup-form">
+                <!-- Labels inside inputs -->
+                <input type="text" placeholder="Full Name" required>
+                <input type="email" placeholder="Email Address" required>
+                <input type="password" placeholder="Password" required>
+                <input type="password" placeholder="Confirm Password" required>
+                <input type="tel" placeholder="Phone Number" required>
+                <input type="text" placeholder="Address" required>
+                <input type="text" placeholder="City" required>
+                <input type="text" placeholder="Zip Code" required>
+
+                <!-- Trick questions with pre-checked boxes -->
+                <div class="checkbox-group">
+                    <label>
+                        <input type="checkbox" checked>
+                        I don't want to receive promotional emails (uncheck to subscribe)
+                    </label>
+                    <label>
+                        <input type="checkbox" checked>
+                        I agree to share my data with 847 partners
+                    </label>
+                    <label>
+                        <input type="checkbox" checked>
+                        I agree to terms and conditions (73 pages)
+                    </label>
                 </div>
-                <div class="feature-card">
-                    <div class="feature-icon" aria-hidden="true">💰</div>
-                    <h3 class="feature-title">100% Free</h3>
-                    <p class="feature-description">No hidden costs, no credit card required. Completely free, forever.</p>
+
+                <!-- Reset button next to submit -->
+                <div class="form-buttons">
+                    <button type="reset" class="btn-reset">Clear All</button>
+                    <button type="submit" class="btn-submit" disabled>Create Account</button>
                 </div>
-                <div class="feature-card">
-                    <div class="feature-icon" aria-hidden="true">☁️</div>
-                    <h3 class="feature-title">Cloud Hosted</h3>
-                    <p class="feature-description">Reliable cloud infrastructure with 99.9% uptime guarantee.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon" aria-hidden="true">🎮</div>
-                    <h3 class="feature-title">Latest Versions</h3>
-                    <p class="feature-description">Support for all Minecraft versions including Java and Bedrock editions.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon" aria-hidden="true">🔧</div>
-                    <h3 class="feature-title">Easy Management</h3>
-                    <p class="feature-description">Simple control panel to manage plugins, mods, and server settings.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon" aria-hidden="true">🛡️</div>
-                    <h3 class="feature-title">DDoS Protection</h3>
-                    <p class="feature-description">Built-in protection against attacks to keep your server online.</p>
-                </div>
+                <p class="form-hint" style="color: #ccc; font-size: 10px;">Complete all fields to enable submit</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Pricing with hidden costs -->
+    <section class="pricing">
+        <h2>PRICING</h2>
+        <div class="pricing-cards">
+            <div class="pricing-card">
+                <h3>FREE FOREVER</h3>
+                <div class="price">$0<span>/mo</span></div>
+                <ul>
+                    <li>1 GB RAM</li>
+                    <li>5 Players Max</li>
+                    <li>Basic Support</li>
+                </ul>
+                <button class="btn-pricing" onclick="startFreeTrial()">Start Free Trial</button>
+                <p style="font-size: 8px; color: #999;">*Credit card required for verification</p>
+            </div>
+            <div class="pricing-card featured">
+                <div class="badge">BEST VALUE!</div>
+                <h3>PREMIUM</h3>
+                <div class="price"><s>$29.99</s> $9.99<span>/mo</span></div>
+                <ul>
+                    <li>8 GB RAM</li>
+                    <li>100 Players</li>
+                    <li>24/7 Support</li>
+                    <li>Priority Queue</li>
+                </ul>
+                <button class="btn-pricing featured">START NOW</button>
+                <p style="font-size: 8px; color: #999;">*Auto-renews at $29.99/mo after first month</p>
             </div>
         </div>
     </section>
 
-    <!-- How It Works Section -->
-    <section id="how-it-works" class="how-it-works section section-alt">
-        <div class="container">
-            <h2 class="section-title">Get Started in 3 Simple Steps</h2>
-            <div class="steps">
-                <div class="step">
-                    <div class="step-number" aria-hidden="true">1</div>
-                    <h3 class="step-title">Create Account</h3>
-                    <p class="step-description">Sign up with your email. No credit card needed.</p>
-                </div>
-                <div class="step">
-                    <div class="step-number" aria-hidden="true">2</div>
-                    <h3 class="step-title">Configure Server</h3>
-                    <p class="step-description">Choose your Minecraft version and server settings.</p>
-                </div>
-                <div class="step">
-                    <div class="step-number" aria-hidden="true">3</div>
-                    <h3 class="step-title">Start Playing</h3>
-                    <p class="step-description">Share your server IP and invite friends to join!</p>
-                </div>
-            </div>
-        </div>
+    <!-- Wall of text -->
+    <section class="about">
+        <h2>About Our Service</h2>
+        <p style="text-align: justify; color: #666;">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem aperiam eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt neque porro quisquam est qui dolorem ipsum quia dolor sit amet consectetur adipisci velit sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem ut enim ad minima veniam quis nostrum exercitationem ullam corporis suscipit laboriosam nisi ut aliquid ex ea commodi consequatur quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur vel illum qui dolorem eum fugiat quo voluptas nulla pariatur.
+        </p>
     </section>
 
-    <!-- Pricing Section -->
-    <section id="pricing" class="pricing section">
-        <div class="container">
-            <h2 class="section-title">Transparent Pricing</h2>
-            <p class="section-subtitle">No hidden fees. No surprises. Just free Minecraft hosting.</p>
-            <div class="pricing-cards">
-                <div class="pricing-card">
-                    <h3 class="pricing-tier">Free Forever</h3>
-                    <div class="pricing-amount">
-                        <span class="price">$0</span>
-                        <span class="period">/month</span>
-                    </div>
-                    <ul class="pricing-features" role="list">
-                        <li>✓ Up to 10 players</li>
-                        <li>✓ 2GB RAM</li>
-                        <li>✓ 5GB SSD Storage</li>
-                        <li>✓ All Minecraft versions</li>
-                        <li>✓ Plugin support</li>
-                        <li>✓ DDoS protection</li>
-                        <li>✓ 24/7 uptime</li>
-                        <li>✓ Community support</li>
-                    </ul>
-                    <button class="btn btn-primary btn-block">Start Free Server</button>
-                </div>
-                <div class="pricing-card pricing-card-featured">
-                    <div class="pricing-badge">Popular</div>
-                    <h3 class="pricing-tier">Premium</h3>
-                    <div class="pricing-amount">
-                        <span class="price">$5</span>
-                        <span class="period">/month</span>
-                    </div>
-                    <ul class="pricing-features" role="list">
-                        <li>✓ Up to 50 players</li>
-                        <li>✓ 8GB RAM</li>
-                        <li>✓ 25GB SSD Storage</li>
-                        <li>✓ All Minecraft versions</li>
-                        <li>✓ Plugin & mod support</li>
-                        <li>✓ Advanced DDoS protection</li>
-                        <li>✓ 99.99% uptime SLA</li>
-                        <li>✓ Priority support</li>
-                        <li>✓ Automatic backups</li>
-                        <li>✓ Custom subdomain</li>
-                    </ul>
-                    <button class="btn btn-primary btn-block">Upgrade to Premium</button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- FAQ Section -->
-    <section id="faq" class="faq section section-alt">
-        <div class="container">
-            <h2 class="section-title">Frequently Asked Questions</h2>
-            <div class="faq-list">
-                <details class="faq-item">
-                    <summary class="faq-question">Is it really free?</summary>
-                    <div class="faq-answer">
-                        <p>Yes! Our free tier is completely free with no hidden costs. You can create a Minecraft server
-                        with up to 10 players, 2GB RAM, and 5GB storage at no cost.</p>
-                    </div>
-                </details>
-                <details class="faq-item">
-                    <summary class="faq-question">Do I need a credit card?</summary>
-                    <div class="faq-answer">
-                        <p>No credit card required for the free tier. Simply sign up with your email and start playing.</p>
-                    </div>
-                </details>
-                <details class="faq-item">
-                    <summary class="faq-question">What Minecraft versions are supported?</summary>
-                    <div class="faq-answer">
-                        <p>We support all Minecraft Java Edition versions from 1.8 to the latest release, plus Bedrock Edition
-                        for cross-platform play.</p>
-                    </div>
-                </details>
-                <details class="faq-item">
-                    <summary class="faq-question">Can I install plugins and mods?</summary>
-                    <div class="faq-answer">
-                        <p>Yes! Both free and premium tiers support plugins. Mod support (Forge/Fabric) is available on
-                        premium plans.</p>
-                    </div>
-                </details>
-                <details class="faq-item">
-                    <summary class="faq-question">How long will my server stay online?</summary>
-                    <div class="faq-answer">
-                        <p>Free servers stay online as long as you use them regularly. We only deactivate servers that have
-                        been inactive for 30+ days. Premium servers run 24/7 with no interruptions.</p>
-                    </div>
-                </details>
-                <details class="faq-item">
-                    <summary class="faq-question">What if I need help?</summary>
-                    <div class="faq-answer">
-                        <p>We have comprehensive documentation, video tutorials, and a friendly community forum. Premium
-                        users get priority email support with response times under 24 hours.</p>
-                    </div>
-                </details>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section class="cta section">
-        <div class="container">
-            <div class="cta-content">
-                <h2 class="cta-title">Ready to Start Your Minecraft Adventure?</h2>
-                <p class="cta-description">Join thousands of players already hosting their servers with us.</p>
-                <button class="btn btn-primary btn-large">Create Your Free Server Now</button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
+    <!-- Footer you can never reach (infinite scroll simulation) -->
     <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h4 class="footer-title">Minecraft Servers</h4>
-                    <p class="footer-text">Free cloud-hosted Minecraft servers for everyone.</p>
-                </div>
-                <div class="footer-section">
-                    <h4 class="footer-title">Product</h4>
-                    <ul class="footer-links" role="list">
-                        <li><a href="#features">Features</a></li>
-                        <li><a href="#pricing">Pricing</a></li>
-                        <li><a href="#faq">FAQ</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4 class="footer-title">Support</h4>
-                    <ul class="footer-links" role="list">
-                        <li><a href="#docs">Documentation</a></li>
-                        <li><a href="#community">Community</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4 class="footer-title">Legal</h4>
-                    <ul class="footer-links" role="list">
-                        <li><a href="#privacy">Privacy Policy</a></li>
-                        <li><a href="#terms">Terms of Service</a></li>
-                    </ul>
-                </div>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#unsubscribe" style="color: #333; font-size: 9px;">Unsubscribe</a>
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Contact</a>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2024 Free Minecraft Servers. Not affiliated with Mojang or Microsoft.</p>
-            </div>
+            <p style="font-size: 10px; color: #666;">© 2024 Free Minecraft Servers. Not affiliated with Mojang.</p>
         </div>
     </footer>
+
+    <!-- Exit intent popup -->
+    <div id="exit-popup" class="popup-overlay" style="display: none;">
+        <div class="popup-modal">
+            <h2>WAIT! DON'T LEAVE! 😢</h2>
+            <p>We'll give you 50% OFF if you stay!</p>
+            <button class="btn-popup" onclick="closeExitPopup()">Okay, I'll stay</button>
+            <p class="popup-small" onclick="closeExitPopup()">No thanks, I don't like saving money</p>
+        </div>
+    </div>
+
+    <!-- Reading interference popup (appears after 3 seconds) -->
+    <div id="newsletter-popup" class="popup-overlay" style="display: none;">
+        <div class="popup-modal">
+            <h2>📧 JOIN OUR NEWSLETTER!</h2>
+            <input type="email" placeholder="Enter your email" style="width: 100%; padding: 10px; margin: 10px 0;">
+            <button class="btn-popup" onclick="closeNewsletterPopup()">Subscribe</button>
+            <p class="popup-small" onclick="closeNewsletterPopup()">No thanks, I hate being informed</p>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>

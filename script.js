@@ -1,238 +1,239 @@
-// Smooth scroll with offset for sticky header
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function (e) {
-    const href = this.getAttribute('href');
+// Dark Patterns & UX Anti-Patterns - What NOT to do!
 
-    // Don't prevent default for non-section anchors
-    if (href === '#') return;
+// Fake countdown timer
+let countdown = 300; // 5 minutes
+function updateCountdown() {
+  const minutes = Math.floor(countdown / 60);
+  const seconds = countdown % 60;
+  document.getElementById('countdown').textContent =
+    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
 
+  if (countdown > 0) {
+    countdown--;
+  } else {
+    // Reset to create fake urgency
+    countdown = 300;
+  }
+}
+
+setInterval(updateCountdown, 1000);
+
+// Close initial popup
+function closePopup() {
+  document.getElementById('popup-overlay').style.display = 'none';
+  // Show newsletter popup 3 seconds later - reading interference
+  setTimeout(() => {
+    document.getElementById('newsletter-popup').style.display = 'flex';
+  }, 3000);
+}
+
+// Show mandatory registration wall
+function showForm() {
+  document.getElementById('registration-wall').style.display = 'flex';
+}
+
+// Auto-rotating carousel - carousel blindness
+let currentSlide = 0;
+const slides = document.querySelectorAll('.carousel-slide');
+
+function rotateCarousel() {
+  slides.forEach(slide => slide.classList.remove('active'));
+  slides[currentSlide].classList.add('active');
+  currentSlide = (currentSlide + 1) % slides.length;
+}
+
+// Start carousel immediately
+if (slides.length > 0) {
+  rotateCarousel();
+  setInterval(rotateCarousel, 2000); // Auto-rotate every 2 seconds
+}
+
+// Exit intent popup
+let exitShown = false;
+document.addEventListener('mouseleave', (e) => {
+  if (e.clientY < 10 && !exitShown) {
+    document.getElementById('exit-popup').style.display = 'flex';
+    exitShown = true;
+  }
+});
+
+function closeExitPopup() {
+  document.getElementById('exit-popup').style.display = 'none';
+}
+
+function closeNewsletterPopup() {
+  document.getElementById('newsletter-popup').style.display = 'none';
+}
+
+// Forced continuity - start "free" trial that requires credit card
+function startFreeTrial() {
+  alert('Please enter your credit card for verification. You will not be charged... yet.');
+  // Bait and switch - would redirect to payment page
+}
+
+// Premature validation - show errors while typing
+const formInputs = document.querySelectorAll('#signup-form input[type="text"], #signup-form input[type="email"], #signup-form input[type="password"], #signup-form input[type="tel"]');
+
+formInputs.forEach(input => {
+  input.addEventListener('input', (e) => {
+    // Show error immediately
+    if (e.target.value.length > 0 && e.target.value.length < 3) {
+      e.target.style.borderColor = 'red';
+      e.target.style.backgroundColor = '#ffe6e6';
+    } else {
+      e.target.style.borderColor = '#ccc';
+      e.target.style.backgroundColor = 'white';
+    }
+
+    // Check if all fields filled to enable submit
+    checkFormCompletion();
+  });
+});
+
+function checkFormCompletion() {
+  const allFilled = Array.from(formInputs).every(input => input.value.trim().length > 0);
+  const submitBtn = document.querySelector('.btn-submit');
+
+  if (allFilled) {
+    submitBtn.disabled = false;
+  } else {
+    submitBtn.disabled = true;
+  }
+}
+
+// Reset button accidentally clears everything
+document.querySelector('.btn-reset')?.addEventListener('click', (e) => {
+  if (!confirm('This will delete ALL your information. Are you sure?')) {
     e.preventDefault();
-
-    const target = document.querySelector(href);
-    if (target) {
-      const headerOffset = 80;
-      const elementPosition = target.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
-    }
-  });
-});
-
-// Handle CTA button clicks with clear feedback
-const ctaButtons = document.querySelectorAll('.btn-primary');
-
-ctaButtons.forEach(button => {
-  button.addEventListener('click', handleCreateServer);
-});
-
-function handleCreateServer(e) {
-  const button = e.currentTarget;
-
-  // Prevent double-clicks
-  if (button.disabled) return;
-
-  // Show loading state with clear feedback
-  const originalText = button.textContent;
-  button.disabled = true;
-  button.textContent = 'Loading...';
-  button.classList.add('loading');
-
-  // Simulate server creation (in real app, this would be an API call)
-  setTimeout(() => {
-    // Show success message instead of just navigating away
-    showNotification('Demo Mode: In production, this would create your server!', 'info');
-
-    // Reset button state
-    button.disabled = false;
-    button.textContent = originalText;
-    button.classList.remove('loading');
-  }, 1500);
-}
-
-// Notification system - provides clear feedback to users
-function showNotification(message, type = 'info') {
-  // Remove any existing notification
-  const existing = document.querySelector('.notification');
-  if (existing) {
-    existing.remove();
   }
+});
 
-  const notification = document.createElement('div');
-  notification.className = `notification notification-${type}`;
-  notification.setAttribute('role', 'alert');
-  notification.setAttribute('aria-live', 'polite');
+// Form submission with no clear feedback
+document.getElementById('signup-form')?.addEventListener('submit', (e) => {
+  e.preventDefault();
 
-  const colors = {
-    success: '#10b981',
-    error: '#ef4444',
-    warning: '#f59e0b',
-    info: '#3b82f6'
-  };
+  // No loading state, just hangs
+  setTimeout(() => {
+    // Unclear error message
+    alert('Error: Invalid input');
+  }, 2000);
+});
 
-  notification.style.cssText = `
+// Fake progress bar
+function showFakeProgress() {
+  const progress = document.createElement('div');
+  progress.style.cssText = `
     position: fixed;
-    top: 100px;
-    right: 20px;
-    max-width: 400px;
-    padding: 1rem 1.5rem;
-    background-color: ${colors[type]};
-    color: white;
-    border-radius: 0.75rem;
-    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
-    z-index: 1000;
-    animation: slideIn 0.3s ease-out;
-    font-weight: 500;
+    top: 80px;
+    left: 0;
+    width: 0%;
+    height: 4px;
+    background: #00ff00;
+    transition: width 0.5s;
+    z-index: 10001;
   `;
+  document.body.appendChild(progress);
 
-  notification.textContent = message;
-  document.body.appendChild(notification);
-
-  // Auto-remove after 5 seconds
-  setTimeout(() => {
-    notification.style.animation = 'slideOut 0.3s ease-out';
-    setTimeout(() => notification.remove(), 300);
-  }, 5000);
+  // Jump to 90% quickly, then stall
+  setTimeout(() => progress.style.width = '90%', 100);
+  // Never reaches 100%
 }
 
-// Add CSS animations for notifications
-const style = document.createElement('style');
-style.textContent = `
-  @keyframes slideIn {
-    from {
-      transform: translateX(400px);
-      opacity: 0;
-    }
-    to {
-      transform: translateX(0);
-      opacity: 1;
-    }
+// Rage click inducing - slow response to clicks
+const allButtons = document.querySelectorAll('button');
+allButtons.forEach(button => {
+  button.addEventListener('click', (e) => {
+    // Delay showing any feedback
+    button.style.opacity = '1';
+    setTimeout(() => {
+      button.style.opacity = '0.8';
+    }, 1000);
+  });
+});
+
+// Broken back button simulation
+history.pushState({}, '', window.location.href);
+window.addEventListener('popstate', () => {
+  // Push state again to break back button
+  history.pushState({}, '', window.location.href);
+  alert('Please use our navigation menu instead of the back button!');
+});
+
+// Disable right-click
+document.addEventListener('contextmenu', (e) => {
+  e.preventDefault();
+  alert('Right-click is disabled!');
+});
+
+// Disable copy-paste
+document.addEventListener('copy', (e) => {
+  e.preventDefault();
+  alert('Copying is not allowed on this site!');
+});
+
+// Random popup every 30 seconds
+setInterval(() => {
+  if (Math.random() > 0.5) {
+    alert('🎉 Special offer! Click OK to claim your bonus! 🎉');
   }
+}, 30000);
 
-  @keyframes slideOut {
-    from {
-      transform: translateX(0);
-      opacity: 1;
-    }
-    to {
-      transform: translateX(400px);
-      opacity: 0;
-    }
-  }
-`;
-document.head.appendChild(style);
+// Invisible click targets - links too close together
+const navIcons = document.querySelectorAll('.nav-icons a');
+navIcons.forEach((icon, index) => {
+  icon.addEventListener('click', (e) => {
+    e.preventDefault();
+    // User probably clicked the wrong icon
+    alert(`You clicked icon ${index + 1}. Did you mean to click a different one?`);
+  });
+});
 
-// Keyboard navigation enhancement for FAQ
-document.querySelectorAll('.faq-item').forEach(item => {
-  const summary = item.querySelector('.faq-question');
+// No empty states - if content doesn't load, just blank screen
+function loadContent() {
+  // Simulating failed content load with no feedback
+  return null;
+}
 
-  // Make keyboard navigation smoother
-  summary.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      item.open = !item.open;
+// Accidental activation - double-click protection missing
+let clickCount = 0;
+document.querySelectorAll('.cta-primary, .cta-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    clickCount++;
+    if (clickCount > 1) {
+      alert(`You've submitted this ${clickCount} times! Each click counts as a separate order.`);
     }
   });
 });
 
-// Add skip to main content link for accessibility
-const skipLink = document.createElement('a');
-skipLink.href = '#features';
-skipLink.textContent = 'Skip to main content';
-skipLink.className = 'skip-link';
-skipLink.style.cssText = `
-  position: absolute;
-  top: -40px;
-  left: 0;
-  background: #10b981;
-  color: white;
-  padding: 8px 16px;
-  text-decoration: none;
-  border-radius: 0 0 4px 0;
-  z-index: 10000;
-  font-weight: 600;
-`;
-
-skipLink.addEventListener('focus', () => {
-  skipLink.style.top = '0';
-});
-
-skipLink.addEventListener('blur', () => {
-  skipLink.style.top = '-40px';
-});
-
-document.body.insertBefore(skipLink, document.body.firstChild);
-
-// Lazy loading simulation for images (if any are added later)
-if ('IntersectionObserver' in window) {
-  const imageObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const img = entry.target;
-        if (img.dataset.src) {
-          img.src = img.dataset.src;
-          img.removeAttribute('data-src');
-          observer.unobserve(img);
-        }
-      }
-    });
-  });
-
-  document.querySelectorAll('img[data-src]').forEach(img => {
-    imageObserver.observe(img);
-  });
-}
-
-// Performance: Debounce scroll events if needed
-function debounce(func, wait) {
-  let timeout;
-  return function executedFunction(...args) {
-    const later = () => {
-      clearTimeout(timeout);
-      func(...args);
-    };
-    clearTimeout(timeout);
-    timeout = setTimeout(later, wait);
-  };
-}
-
-// Add active state to nav links based on scroll position
-const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.nav-link');
-
-const highlightNavOnScroll = debounce(() => {
-  const scrollY = window.pageYOffset;
-
-  sections.forEach(section => {
-    const sectionHeight = section.offsetHeight;
-    const sectionTop = section.offsetTop - 100;
-    const sectionId = section.getAttribute('id');
-
-    if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
-      navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === `#${sectionId}`) {
-          link.classList.add('active');
-        }
-      });
-    }
-  });
-}, 100);
-
-window.addEventListener('scroll', highlightNavOnScroll);
-
-// Add active state style
-const activeNavStyle = document.createElement('style');
-activeNavStyle.textContent = `
-  .nav-link.active {
-    color: var(--color-primary);
-    font-weight: var(--font-weight-semibold);
+// Hijack scroll behavior
+let scrollAttempts = 0;
+window.addEventListener('scroll', () => {
+  scrollAttempts++;
+  if (scrollAttempts % 5 === 0) {
+    // Randomly jump scroll position
+    window.scrollTo(0, Math.random() * document.body.scrollHeight);
   }
-`;
-document.head.appendChild(activeNavStyle);
+});
 
-console.log('🎮 Free Minecraft Servers - Website loaded successfully!');
-console.log('📝 Note: This is a demo. All server creation features are simulated.');
+// Console spam
+console.log('🔥 FREE MINECRAFT SERVERS 🔥');
+console.log('WARNING: This site demonstrates UX ANTI-PATTERNS!');
+console.log('Everything here is an example of what NOT to do in web design:');
+console.log('- Mystery meat navigation (icons without labels)');
+console.log('- Fake urgency (countdown timer that resets)');
+console.log('- Confirmshaming ("No thanks, I hate free stuff")');
+console.log('- Hidden costs (*credit card required, *auto-renews at higher price)');
+console.log('- Mandatory registration walls');
+console.log('- Labels inside inputs (placeholders as labels)');
+console.log('- Trick questions (double negatives, pre-checked boxes)');
+console.log('- Reset button next to submit');
+console.log('- Auto-rotating carousel (carousel blindness)');
+console.log('- Reading interference (popups while reading)');
+console.log('- Exit intent popups');
+console.log('- Wall of text with low contrast');
+console.log('- Disabled zoom on mobile');
+console.log('- Broken back button');
+console.log('- No proper loading/error states');
+console.log('- Premature validation');
+console.log('');
+console.log('FOR EDUCATIONAL PURPOSES ONLY - DO NOT USE THESE PATTERNS!');
